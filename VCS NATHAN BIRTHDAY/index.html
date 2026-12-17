@@ -1,0 +1,351 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Nathan!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="floating-decor" aria-hidden="true">
+        <span>♡</span><span>✿</span><span>♡</span>
+        <span>❀</span><span>♡</span><span>✿</span>
+    </div>
+
+    <audio id="instrumental" src="images/instrumental.mp3" preload="auto"></audio>
+
+    <!-- PAGE 1: SECRET KEY -->
+    <section class="page active" id="page1">
+        <div class="paper-card lock-card">
+            <p class="eyebrow">A LITTLE SECRET FOR YOU</p>
+            <img src="images/lock.png" class="main-illustration lock-img" alt="Gembok">
+            <img src="images/key.png" class="key-img" alt="Kunci">
+            <h1>The Secret Key</h1>
+            <p class="description">
+                There's something special waiting for you.
+                <br>Can you guess the secret date?
+            </p>
+            <p class="hint">
+                A little hint:
+                <br>Hari spesial dimana orang kesayangannya Nisa lahir ♡
+            </p>
+
+            <form id="codeForm">
+                <input type="password" id="secretCode"
+                    placeholder="Enter the secret code"
+                    maxlength="4" inputmode="numeric" autocomplete="off">
+                <button type="submit" class="main-btn">Unlock My Surprise ♡</button>
+            </form>
+            <p id="codeMessage" class="message"></p>
+        </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="page2">
+        <div class="paper-card">
+            <p class="eyebrow">A SPECIAL DAY</p>
+            <div class="sparkle">✧ ♡ ✧</div>
+            <h1>Today Is Very Special</h1>
+            <p class="description">becauseeee...</p>
+            <p class="cute-text">Someone wonderful was born today! ♡</p>
+            <button class="main-btn" data-next="page3">Find Out Who!</button>
+        </div>
+    </section>
+
+    <!-- PAGE 3: BIRTHDAY CAKE -->
+    <section class="page" id="page3">
+        <div class="paper-card cake-card">
+            <p class="eyebrow">it's youu sayanggg</p>
+            <h1>Happy Birthday</h1>
+            <img src="images/cake.png" class="main-illustration cake-img" alt="Birthday cake">
+            <p class="description">Make a wish dulu buat...</p>
+            <h2 class="birthday-title">Andi Athaya Putera Irwansyah ♡</h2>
+            <p class="cute-text">Prianya Nisa, EAAAA</p>
+            <button class="main-btn" data-next="page4">Lanjut ke wish ku ♡</button>
+        </div>
+    </section>
+
+    <!-- PAGE 4: WISHES -->
+    <section class="page" id="page4">
+        <div class="paper-card wishes-card">
+            <p class="eyebrow">A FEW THINGS I WISH FOR YOU</p>
+            <h1>My Wishes For You</h1>
+            <img src="images/cake.png" class="wish-cake" alt="Birthday cake">
+
+            <div class="wish-list">
+                <p>♡ Semoga selalu sehat dan bahagia dunia dan akhirat.</p>
+                <p>♡ Semoga rezekinya semakin lancar.</p>
+                <p>♡ Semoga semua yang diperjuangkan diridhoi sama Allah.</p>
+                <p>♡ Semoga selalu dikelilingi orang baik.</p>
+                <p>♡ Semoga makin ganteng anjay dan makin dewasa (nda cepat emosi hem).</p>
+                <p>♡ Semoga hari-harita selalu penuh hal baik dan positif.</p>
+            </div>
+
+            <p class="cute-text">Karena berhak ki dapat semua doa doa terbaik ohohoho ♡</p>
+            <button class="main-btn" data-next="page5">Continue to Your Surprise</button>
+        </div>
+    </section>
+
+    <!-- PAGE 5: GIFTS -->
+    <section class="page" id="page5">
+        <div class="paper-card gifts-card">
+            <p class="eyebrow">SOMETHING FROM ME TO YOU</p>
+            <h1>A Surprise For You</h1>
+            <p class="description">
+                I prepared three little things for you.
+                <br>Open them one by one!
+            </p>
+
+            <div class="gift-grid">
+                <button class="gift-item" data-next="page6">
+                    <img src="images/gift-letter.png" alt="Letter gift">
+                    <span>My Letter</span>
+                    <small>A little message ♡</small>
+                </button>
+
+                <button class="gift-item" data-next="page7">
+                    <img src="images/gift-photo.png" alt="Photo gift">
+                    <span>Our Memories</span>
+                    <small>Little moments together ♡</small>
+                </button>
+
+                <button class="gift-item" data-next="page8">
+                    <img src="images/gift-music.png" alt="Music gift">
+                    <span>Music For You</span>
+                    <small>A song for someone special ♡</small>
+                </button>
+            </div>
+
+            <p class="cute-text">There's one last surprise waiting...</p>
+            <button class="main-btn" data-next="page9">One Last Surprise ♡</button>
+        </div>
+    </section>
+
+    <!-- PAGE 6: LETTER -->
+    <section class="page" id="page6">
+        <div class="paper-card letter-card">
+            <p class="eyebrow">OPEN WHEN YOU HAVE TIME</p>
+            <div class="letter-decoration">✿ ♡ ✿</div>
+            <h1>A Little Letter For You</h1>
+
+            <div class="letter-paper">
+                <p>Dear Nathannya Nisa,</p>
+
+                <p>
+                    Happy birthday sayangkuuuu,
+                    <br>ehem cie cie mau mi seperempat abad haha,
+                    <br>semoga sayang ku ini doa doanya selalu dikabulkan sama Allah.
+                </p>
+
+                <p>
+                    Terima kasih sayang karena ada ki,
+                    <br>Ku harap selalu ki punya alasan untuk bersyukur dan senyum tiap harinya,
+                    <br>tetap kuat hadapi cobaan cobaan yang datang ke kita,
+                    <br>dan jangan lupakan ada ka sama adaji Allah yang bisa kita mintai pertolongan.
+                </p>
+
+                <p>
+                    Semoga semua hal yang sedang kita usahakan
+                    bisa berjalan lancar.
+                    <br>Jangan terlalu keras sama diri sendiri ya sayang,
+                    <br>hargai juga dirita karena bisa bertahan sampai sekarang.
+                    <br>Jangan lupa self reward ya. Hebatt sekali mki sayangkuuu.
+                </p>
+
+                <p>
+                    Once again, happy birthday my love nathankuuu.
+                    <br>I hope this little website makes your day
+                    <br>a little more special. ♡
+                </p>
+
+                <p class="letter-sign">With love,</p>
+                <p class="letter-sign">Annisa kiyowo ♡</p>
+            </div>
+
+            <button class="main-btn" data-next="page5">Back to Your Gifts</button>
+        </div>
+    </section>
+
+    <!-- PAGE 7: MEMORIES -->
+    <section class="page" id="page7">
+        <div class="paper-card memories-card">
+            <p class="eyebrow">LITTLE MOMENTS, BIG MEMORIES</p>
+            <h1>Our Memories</h1>
+            <p class="description">Maaf ya dikit fotonya tapi memoriesnya sudah banyak kok ♡</p>
+
+            <div class="polaroid-gallery">
+                <div class="polaroid polaroid-one">
+                    <img src="images/photo1.png" alt="Our memory 1">
+                    <p>Nnael & Nisa ♡</p>
+                </div>
+
+                <div class="polaroid polaroid-two">
+                    <img src="images/photo2.jpeg" alt="Our memory 2">
+                    <p>Gantengnya Nisa Cihuy</p>
+                </div>
+
+                <div class="polaroid polaroid-three">
+                    <img src="images/photo3.jpeg" alt="Our memory 3">
+                    <p>Lucuuu ♡</p>
+                </div>
+            </div>
+
+            <div class="flower-decoration">✿ ❀ ✿ ❀ ✿</div>
+            <p class="cute-text">Nanti kita perbarui lagi dik, sayang.</p>
+            <button class="main-btn" data-next="page5">Back to Your Gifts</button>
+        </div>
+    </section>
+
+    <!-- PAGE 8: MUSIC ROOM -->
+    <section class="page" id="page8">
+        <div class="music-room">
+
+            <header class="room-heading">
+                <p class="eyebrow">A LITTLE CORNER JUST FOR YOU</p>
+                <h1>Our Little Music Room</h1>
+                <p>Some songs remind me of you ♡</p>
+            </header>
+
+            <div class="music-wall">
+
+                <div class="album-wall">
+                    <div class="album-grid">
+
+                        <a class="album-cover album-one"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>♡</span><small>OUR SONGS</small>
+                        </a>
+
+                        <a class="album-cover album-two"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>✿</span><small>MEMORIES</small>
+                        </a>
+
+                        <a class="album-cover album-three"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>♫</span><small>FOR YOU</small>
+                        </a>
+
+                        <a class="album-cover album-four"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>❀</span><small>LOVE NOTES</small>
+                        </a>
+
+                        <a class="album-cover album-five"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>♡</span><small>FAVOURITES</small>
+                        </a>
+
+                        <a class="album-cover album-six"
+                           href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+                           target="_blank" rel="noopener noreferrer">
+                            <span>✧</span><small>JUST BECAUSE</small>
+                        </a>
+
+                    </div>
+                    <p class="album-instruction">Pick an album to open our playlist ↗</p>
+                </div>
+
+                <div class="turntable-area">
+                    <div class="turntable">
+                        <div class="turntable-arm"></div>
+                        <div class="vinyl-record" id="vinylRecord">
+                            <div class="vinyl-label">
+                                <span>♡</span>
+                                <small>N & N</small>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="turntable-caption">Playing something special for you ♡</p>
+                </div>
+
+            </div>
+
+            <div class="music-console">
+                <div class="console-shelf">
+                    <span>♫</span><span>♡</span><span>♪</span>
+                    <span>✿</span><span>♫</span>
+                </div>
+                <div class="console-top"></div>
+                <div class="console-drawers">
+                    <div class="drawer"><span>♡</span></div>
+                    <div class="drawer"><span>♡</span></div>
+                    <div class="drawer"><span>♡</span></div>
+                </div>
+            </div>
+
+            <div class="music-details">
+                <div class="music-description">
+                    <p class="eyebrow">A SONG JUST FOR YOU</p>
+                    <h2>Dunia yang Nanti</h2>
+                    <p class="song-artist">by Raim Laode ♡</p>
+                </div>
+
+                <div class="music-message">
+                    <p>
+                        Dengar mki lirik nya sayang, tolong mengerti yah,
+                        banyak hal yang nda saya pahami,
+                        tapi Insya Allah saya usahakan sebisaku nah sayangg eheheh
+                    </p>
+                </div>
+            </div>
+
+            <audio id="vocalSong" src="images/lagu-utama.mp3"
+                   controls preload="metadata"></audio>
+
+            <p class="cute-text">Enjoy the song! ♡</p>
+
+            <a class="spotify-btn"
+               href="https://open.spotify.com/playlist/3SJLh9DqDo8uuYP4JfpGrw?si=de3f821cc7c44db7"
+               target="_blank" rel="noopener noreferrer">
+                ♫ Listen to Our Playlist ↗
+            </a>
+
+            <button class="main-btn back-btn" data-next="page5">
+                Back to Your Gifts
+            </button>
+
+        </div>
+    </section>
+
+    <!-- PAGE 9: FINAL SURPRISE -->
+    <section class="page" id="page9">
+        <div class="paper-card final-card">
+            <p class="eyebrow">ONE LAST THING</p>
+            <div class="final-hearts">♡ ✿ ♡</div>
+
+            <h1>Happy Birthday,<br>Nathanku sayang!</h1>
+
+            <p class="description">
+                Semoga senang ki liat ini ohoho,
+                trus semoga dengan suprise kecil kecilan ini
+                kasih ingatki kalau spesial sekalikiiiii
+                so muchhh buat saya dan deserve ki
+                dapat suprise lucu kayak gini ohohoho.
+            </p>
+
+            <h2 class="birthday-title">Have the sweetest birthday! ♡</h2>
+            <p class="cute-text">May this new chapter bring you endless reasons to smile.</p>
+            <div class="final-hearts">✿ ♡ ✿</div>
+
+            <div class="final-credit">
+                <div class="final-photo-frame">
+                    <span class="photo-flower flower-left">✿</span>
+                    <img src="images/photo4.jpeg" class="final-photo" alt="A little photo from Nisa">
+                    <span class="photo-flower flower-right">❀</span>
+                </div>
+                <p class="eyebrow final-credit-text">Dibuat oleh hati lucunya Nisa hihi ♡</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>

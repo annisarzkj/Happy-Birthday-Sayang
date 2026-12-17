@@ -1,0 +1,1305 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   1. GLOBAL STYLE
+======================================== */
+
+:root {
+    --pink: #e9aebd;
+    --dark-pink: #b96f86;
+    --cream: #fffaf5;
+    --soft-pink: #fff0f3;
+    --brown: #76515b;
+    --light-brown: #a47d83;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'DM Sans', sans-serif;
+    color: var(--brown);
+    background:
+        radial-gradient(circle at 15% 20%, #ffffff 0 2px, transparent 3px),
+        linear-gradient(135deg, #fbe4e9, #fff5ef, #f8e3e8);
+    background-size: 35px 35px, cover;
+    overflow-x: hidden;
+}
+
+button,
+input {
+    font: inherit;
+}
+
+/* ========================================
+   2. PAGE TRANSITION
+======================================== */
+
+.page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    padding: 45px 18px;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 1;
+}
+
+.page.active {
+    display: flex;
+    animation: pageAppear .7s ease both;
+}
+
+@keyframes pageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========================================
+   3. PAPER CARD
+======================================== */
+
+.paper-card {
+    position: relative;
+    width: min(100%, 650px);
+    padding: 42px 35px;
+    text-align: center;
+    background: rgba(255,250,247,.96);
+    border: 2px solid white;
+    border-radius: 22px;
+    box-shadow: 0 12px 35px rgba(164,103,122,.15);
+    overflow: hidden;
+}
+
+.paper-card::before {
+    content: "✿";
+    position: absolute;
+    top: 12px;
+    left: 16px;
+    color: #e7b2bf;
+    font-size: 25px;
+}
+
+.paper-card::after {
+    content: "✿";
+    position: absolute;
+    right: 16px;
+    bottom: 10px;
+    color: #e7b2bf;
+    font-size: 25px;
+}
+
+/* ========================================
+   4. TEXT
+======================================== */
+
+.eyebrow {
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: var(--dark-pink);
+    font-weight: 700;
+    margin: 0 0 16px;
+}
+
+h1,
+h2 {
+    font-family: 'Cormorant Garamond', serif;
+    color: #a85f77;
+}
+
+h1 {
+    font-size: clamp(34px, 6vw, 48px);
+    font-weight: 600;
+    margin: 10px 0 18px;
+    line-height: 1.1;
+}
+
+h2 {
+    font-size: 27px;
+    font-weight: 600;
+}
+
+.description {
+    max-width: 440px;
+    margin: 12px auto 20px;
+    line-height: 1.8;
+    color: #8c6c73;
+    font-size: 14px;
+}
+
+.cute-text {
+    color: #b77b8b;
+    font-family: 'Caveat', cursive;
+    font-size: 22px;
+    margin: 20px 0;
+}
+
+/* ========================================
+   5. IMAGES
+======================================== */
+
+.main-illustration {
+    display: block;
+    object-fit: contain;
+    margin: 15px auto;
+    max-width: 100%;
+}
+
+.lock-img {
+    width: 160px;
+    height: 160px;
+    animation: lockFloat 3s ease-in-out infinite;
+}
+
+.key-img {
+    width: 70px;
+    height: 70px;
+    object-fit: contain;
+    position: absolute;
+    top: 105px;
+    right: 23%;
+    transform: rotate(-20deg);
+    animation: keyFloat 2.5s ease-in-out infinite;
+}
+
+@keyframes lockFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-2deg);
+    }
+
+    50% {
+        transform: translateY(-10px) rotate(2deg);
+    }
+}
+
+@keyframes keyFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(-20deg);
+    }
+
+    50% {
+        transform: translateY(-8px) rotate(-10deg);
+    }
+}
+
+/* ========================================
+   6. PIN FORM
+======================================== */
+
+.hint {
+    color: #bd8492;
+    font-size: 13px;
+    margin: 18px 0;
+}
+
+#codeForm {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: min(100%, 320px);
+    margin: auto;
+}
+
+#secretCode {
+    padding: 14px;
+    text-align: center;
+    border: 1px solid #e8bdc8;
+    border-radius: 12px;
+    background: #fff;
+    color: var(--brown);
+    letter-spacing: 8px;
+    outline: none;
+}
+
+#secretCode:focus {
+    border-color: var(--dark-pink);
+    box-shadow: 0 0 0 3px #f8e1e7;
+}
+
+/* ========================================
+   7. BUTTONS
+======================================== */
+
+.main-btn {
+    display: inline-block;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 25px;
+    margin-top: 12px;
+    background: linear-gradient(135deg, #d995a8, #bd718a);
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    box-shadow: 0 5px 13px rgba(185,111,134,.2);
+    transition: .25s ease;
+}
+
+.main-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 17px rgba(185,111,134,.3);
+}
+
+.message {
+    min-height: 20px;
+    color: #b85d75;
+    font-size: 13px;
+}
+
+.shake {
+    animation: shake .4s ease;
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-8px); }
+    40%, 80% { transform: translateX(8px); }
+}
+
+/* ========================================
+   8. SPARKLES
+======================================== */
+
+.sparkle {
+    font-size: 38px;
+    color: #d995a8;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    50% {
+        transform: scale(1.15);
+        opacity: .65;
+    }
+}
+
+/* ========================================
+   9. BIRTHDAY CAKE
+======================================== */
+
+.cake-img {
+    width: 220px;
+    height: 220px;
+    animation: cakePop 1s ease both,
+               cakeFloat 3s 1s ease-in-out infinite;
+}
+
+@keyframes cakePop {
+    from {
+        opacity: 0;
+        transform: scale(.5);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+@keyframes cakeFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+.birthday-title {
+    color: #bd718a;
+    margin: 15px 0;
+    font-family: 'Cormorant Garamond', serif;
+}
+
+.wish-cake {
+    width: 115px;
+    height: 115px;
+    object-fit: contain;
+    animation: cakeFloat 3s ease-in-out infinite;
+}
+
+/* ========================================
+   10. WISHES
+======================================== */
+
+.wish-list {
+    display: grid;
+    gap: 9px;
+    max-width: 430px;
+    margin: 18px auto;
+    text-align: left;
+}
+
+.wish-list p {
+    margin: 0;
+    padding: 11px 15px;
+    background: #fff0f3;
+    border-radius: 12px;
+    font-size: 13px;
+    line-height: 1.5;
+    animation: wishAppear .6s both;
+}
+
+.wish-list p:nth-child(2) {
+    animation-delay: .1s;
+}
+
+.wish-list p:nth-child(3) {
+    animation-delay: .2s;
+}
+
+.wish-list p:nth-child(4) {
+    animation-delay: .3s;
+}
+
+.wish-list p:nth-child(5) {
+    animation-delay: .4s;
+}
+
+.wish-list p:nth-child(6) {
+    animation-delay: .5s;
+}
+
+@keyframes wishAppear {
+    from {
+        opacity: 0;
+        transform: translateX(-15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ========================================
+   11. GIFTS
+======================================== */
+
+.gift-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.gift-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 16px 10px;
+    border: 1px solid #f0d2da;
+    border-radius: 17px;
+    background: #fff4f5;
+    color: var(--brown);
+    cursor: pointer;
+    transition: .3s;
+}
+
+.gift-item:hover {
+    transform: translateY(-8px) rotate(-2deg);
+    background: #ffe9ef;
+}
+
+.gift-item img {
+    width: 100px;
+    height: 100px;
+    object-fit: contain;
+    animation: giftWiggle 3s ease-in-out infinite;
+}
+
+.gift-item:nth-child(2) img {
+    animation-delay: .3s;
+}
+
+.gift-item:nth-child(3) img {
+    animation-delay: .6s;
+}
+
+@keyframes giftWiggle {
+    0%, 90%, 100% {
+        transform: rotate(0);
+    }
+
+    93% {
+        transform: rotate(-5deg);
+    }
+
+    97% {
+        transform: rotate(5deg);
+    }
+}
+
+.gift-item span {
+    font-weight: 700;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+    color: #a85f77;
+}
+
+.gift-item small {
+    font-size: 10px;
+    color: #a47d83;
+}
+
+/* ========================================
+   12. LETTER
+======================================== */
+
+.letter-decoration {
+    font-size: 30px;
+    color: #d995a8;
+    margin: 15px;
+}
+
+.letter-paper {
+    background: #fff8ee;
+    border: 1px solid #f0ddc9;
+    border-radius: 7px;
+    padding: 25px;
+    margin: 25px auto;
+    max-width: 490px;
+    text-align: left;
+    box-shadow: 3px 5px 12px rgba(125,91,75,.08);
+    line-height: 1.8;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    color: #795d5b;
+}
+
+.letter-sign {
+    color: #ad7180;
+    font-family: 'Caveat', cursive;
+    font-size: 23px;
+}
+
+/* ========================================
+   13. MEMORIES GALLERY
+======================================== */
+
+.polaroid-gallery {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin: 35px auto 25px;
+}
+
+.polaroid {
+    width: 155px;
+    padding: 10px 10px 17px;
+    background: white;
+    border: 1px solid #eee7e5;
+    box-shadow: 0 6px 16px rgba(100,70,70,.16);
+    position: relative;
+    transition: transform .3s ease;
+    animation: photoAppear .8s both;
+}
+
+.polaroid::before {
+    content: "✿";
+    position: absolute;
+    top: -17px;
+    right: -10px;
+    font-size: 27px;
+    color: #d995a8;
+    z-index: 2;
+}
+
+.polaroid::after {
+    content: "❀";
+    position: absolute;
+    bottom: 27px;
+    left: -12px;
+    font-size: 22px;
+    color: #c98da0;
+    z-index: 2;
+}
+
+.polaroid img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    display: block;
+}
+
+.polaroid p {
+    margin: 12px 0 0;
+    font-family: 'Caveat', cursive;
+    font-size: 19px;
+    color: #a46c7b;
+}
+
+.polaroid-one {
+    transform: rotate(-7deg);
+}
+
+.polaroid-two {
+    transform: rotate(4deg) translateY(-10px);
+    animation-delay: .15s;
+}
+
+.polaroid-three {
+    transform: rotate(-3deg);
+    animation-delay: .3s;
+}
+
+.polaroid:hover {
+    transform: translateY(-10px) rotate(0) scale(1.04);
+    z-index: 3;
+}
+
+@keyframes photoAppear {
+    from {
+        opacity: 0;
+        transform: translateY(25px) rotate(0);
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.flower-decoration {
+    font-size: 25px;
+    color: #d995a8;
+    letter-spacing: 8px;
+    margin: 20px;
+}
+
+/* ========================================
+   14. MUSIC ROOM
+======================================== */
+
+#page8 {
+    padding: 35px 20px;
+    align-items: center;
+}
+
+#page8 .music-room {
+    width: min(100%, 1050px);
+    margin: auto;
+    padding: 38px;
+    border: 1px solid #ead8d0;
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fffaf5, #f5e9e2);
+    box-shadow: 0 20px 50px rgba(94,70,59,.18);
+    position: relative;
+    overflow: hidden;
+}
+
+/* MUSIC ROOM HEADING */
+
+#page8 .room-heading {
+    text-align: center;
+    margin-bottom: 32px;
+}
+
+#page8 .room-heading h1 {
+    margin: 8px 0;
+    color: #a85f77;
+    font-size: clamp(36px, 5vw, 52px);
+}
+
+#page8 .room-heading > p:last-child {
+    color: #a58a82;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 19px;
+}
+
+/* MUSIC WALL */
+
+#page8 .music-wall {
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 30px;
+    padding: 30px;
+    background:
+        radial-gradient(circle at 20% 20%, rgba(255,255,255,.3), transparent 30%),
+        linear-gradient(135deg, #ded4c9, #c9bdb1);
+    border: 10px solid #e9e1d8;
+    border-radius: 5px;
+    box-shadow: inset 0 0 20px rgba(80,60,50,.12),
+                0 8px 18px rgba(90,70,60,.15);
+    align-items: center;
+    min-height: 350px;
+}
+
+/* ALBUM WALL */
+
+#page8 .album-wall {
+    padding: 18px;
+    background: linear-gradient(145deg, #a48c83, #806d68);
+    border: 5px solid #b6a397;
+    box-shadow: inset 0 0 15px rgba(0,0,0,.15),
+                0 7px 12px rgba(70,50,40,.2);
+}
+
+#page8 .album-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 10px;
+}
+
+#page8 .album-cover {
+    aspect-ratio: 1 / 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    color: white;
+    text-decoration: none;
+    border: 3px solid rgba(255,255,255,.55);
+    box-shadow: 0 4px 8px rgba(0,0,0,.2);
+    transition: transform .3s ease, box-shadow .3s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+#page8 .album-cover::after {
+    content: "";
+    position: absolute;
+    inset: 5px;
+    border: 1px solid rgba(255,255,255,.4);
+    pointer-events: none;
+}
+
+#page8 .album-cover:hover {
+    transform: translateY(-7px) scale(1.05);
+    z-index: 2;
+    box-shadow: 0 12px 18px rgba(60,40,35,.3);
+}
+
+#page8 .album-cover span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 35px;
+}
+
+#page8 .album-cover small {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    text-align: center;
+}
+
+#page8 .album-one {
+    background: linear-gradient(145deg, #ad7787, #654e5c);
+}
+
+#page8 .album-two {
+    background: linear-gradient(145deg, #c4a18e, #826c62);
+}
+
+#page8 .album-three {
+    background: linear-gradient(145deg, #858984, #414b48);
+}
+
+#page8 .album-four {
+    background: linear-gradient(145deg, #d7aeb4, #a76e7c);
+}
+
+#page8 .album-five {
+    background: linear-gradient(145deg, #b9a58c, #796c5e);
+}
+
+#page8 .album-six {
+    background: linear-gradient(145deg, #9c8494, #615467);
+}
+
+#page8 .album-instruction {
+    text-align: center;
+    color: #fff5ed;
+    font-size: 11px;
+    margin: 17px 0 0;
+}
+
+/* TURNTABLE */
+
+#page8 .turntable-area {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+#page8 .turntable {
+    width: min(100%, 300px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: radial-gradient(
+        circle,
+        #f5eee6 0 9%,
+        #d5c9bd 10% 13%,
+        #eee5db 14% 18%,
+        #b7a99d 19% 100%
+    );
+    border: 8px solid #e8dfd5;
+    box-shadow: 0 12px 25px rgba(65,48,40,.3),
+                inset 0 3px 10px rgba(255,255,255,.8);
+}
+
+#page8 .vinyl-record {
+    width: 78%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: repeating-radial-gradient(
+        circle,
+        #292726 0 3px,
+        #393635 4px 5px,
+        #211f1f 6px 8px
+    );
+    box-shadow: inset 0 0 12px #000,
+                0 3px 8px rgba(0,0,0,.35);
+    animation: vinylSpin 5s linear infinite;
+    animation-play-state: paused;
+}
+
+#page8 .vinyl-record.playing {
+    animation-play-state: running;
+}
+
+#page8 .vinyl-label {
+    width: 29%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: radial-gradient(circle, #f9e9df 0 12%, #d9aab4 13% 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #76515b;
+    box-shadow: 0 0 0 3px rgba(255,255,255,.15);
+}
+
+#page8 .vinyl-label span {
+    font-size: 20px;
+}
+
+#page8 .vinyl-label small {
+    font-size: 8px;
+    letter-spacing: 2px;
+}
+
+@keyframes vinylSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* TURNTABLE ARM */
+
+#page8 .turntable-arm {
+    position: absolute;
+    width: 7px;
+    height: 105px;
+    background: linear-gradient(90deg, #70645d, #e8ddd0, #786b61);
+    top: 9%;
+    right: 19%;
+    transform: rotate(35deg);
+    transform-origin: top center;
+    border-radius: 10px;
+    z-index: 3;
+    box-shadow: 2px 2px 4px rgba(0,0,0,.3);
+}
+
+#page8 .turntable-arm::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: -5px;
+    width: 17px;
+    height: 17px;
+    background: #776a61;
+    border-radius: 50%;
+    border: 3px solid #d9cec2;
+}
+
+#page8 .turntable-caption {
+    color: #896f70;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    margin: 18px 0 0;
+    text-align: center;
+}
+
+/* MUSIC CABINET */
+
+#page8 .music-console {
+    width: 84%;
+    margin: 0 auto 25px;
+    padding: 0 8%;
+    background: linear-gradient(180deg, #d2c5b8, #b7a69a);
+    box-shadow: 0 12px 15px rgba(75,55,45,.2);
+}
+
+#page8 .console-shelf {
+    min-height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    background: linear-gradient(180deg, #b4a397, #8d7b70);
+    border-bottom: 5px solid #79685d;
+    color: #f8e9dc;
+    font-size: 25px;
+}
+
+#page8 .console-top {
+    height: 12px;
+    background: linear-gradient(#f4e8db, #a99586);
+    box-shadow: 0 4px 7px rgba(0,0,0,.18);
+}
+
+#page8 .console-drawers {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 5px;
+    padding: 10px 12px 16px;
+    background: #c9b9aa;
+}
+
+#page8 .drawer {
+    height: 55px;
+    border: 1px solid #a99888;
+    background: linear-gradient(135deg, #e9ded1, #cbbbad);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: inset 0 2px 5px rgba(255,255,255,.5);
+}
+
+#page8 .drawer span {
+    color: #a47c82;
+    font-size: 15px;
+}
+
+/* SONG DETAILS */
+
+#page8 .music-details {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    align-items: center;
+    text-align: left;
+    padding: 30px 8px 10px;
+}
+
+#page8 .music-details h2 {
+    margin: 0;
+    font-size: 30px;
+    color: #986c78;
+}
+
+#page8 .song-artist {
+    margin: 5px 0;
+    color: #a58a82;
+    font-size: 13px;
+}
+
+#page8 .music-message {
+    padding-left: 20px;
+    border-left: 1px solid #d7b8b5;
+    color: #927b76;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 17px;
+    line-height: 1.7;
+}
+
+#page8 .music-message p {
+    margin: 0;
+}
+
+/* AUDIO */
+
+#page8 #vocalSong {
+    display: block;
+    width: min(100%, 500px);
+    margin: 22px auto;
+    accent-color: #ad7787;
+}
+
+#page8 .cute-text {
+    text-align: center;
+}
+
+#page8 .spotify-btn {
+    display: table;
+    margin: 10px auto;
+    padding: 13px 25px;
+    border: 1px solid #d6b4b8;
+    border-radius: 30px;
+    background: #fff8f2;
+    color: #936675;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 5px 12px rgba(100,70,60,.12);
+    transition: .3s;
+}
+
+#page8 .spotify-btn:hover {
+    transform: translateY(-4px);
+    background: #f5e2e4;
+}
+
+#page8 .back-btn {
+    display: block;
+    margin: 20px auto 0;
+}
+
+/* ========================================
+   15. FINAL SURPRISE
+======================================== */
+
+.final-hearts {
+    font-size: 34px;
+    color: #d995a8;
+    margin: 20px;
+    animation: sparkle 2s infinite;
+}
+
+#page9 .final-credit {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+    width: 100%;
+    margin: 25px auto 10px;
+}
+
+#page9 .final-photo-frame {
+    position: relative;
+    width: 190px;
+    height: 143px;
+    flex: 0 0 190px;
+    padding: 6px;
+    background: #fffaf5;
+    border: 2px solid #e8b8c5;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(150,90,110,.18);
+    transform: rotate(-2deg);
+}
+
+#page9 .final-photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 2px solid white;
+    border-radius: 4px;
+}
+
+#page9 .photo-flower {
+    position: absolute;
+    z-index: 2;
+    color: #d58da5;
+    font-size: 22px;
+}
+
+#page9 .flower-left {
+    top: -12px;
+    left: -10px;
+}
+
+#page9 .flower-right {
+    bottom: -10px;
+    right: -10px;
+}
+
+#page9 .final-credit-text {
+    margin: 0;
+    text-align: left;
+    letter-spacing: 1.2px;
+    line-height: 1.5;
+    max-width: none;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+/* ========================================
+   16. FLOATING DECORATIONS
+======================================== */
+
+.floating-decor {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+}
+
+.floating-decor span {
+    position: absolute;
+    bottom: -40px;
+    color: #d995a8;
+    opacity: .4;
+    font-size: 22px;
+    animation: floatUp 12s linear infinite;
+}
+
+.floating-decor span:nth-child(1) {
+    left: 10%;
+    animation-delay: 0s;
+}
+
+.floating-decor span:nth-child(2) {
+    left: 28%;
+    animation-delay: 3s;
+}
+
+.floating-decor span:nth-child(3) {
+    left: 48%;
+    animation-delay: 6s;
+}
+
+.floating-decor span:nth-child(4) {
+    left: 68%;
+    animation-delay: 1s;
+}
+
+.floating-decor span:nth-child(5) {
+    left: 82%;
+    animation-delay: 4s;
+}
+
+.floating-decor span:nth-child(6) {
+    left: 94%;
+    animation-delay: 7s;
+}
+
+@keyframes floatUp {
+    from {
+        transform: translateY(0) rotate(0);
+        opacity: 0;
+    }
+
+    20% {
+        opacity: .4;
+    }
+
+    to {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* ========================================
+   17. TABLET
+======================================== */
+
+@media (max-width: 700px) {
+
+    #page8 {
+        padding: 15px 9px;
+    }
+
+    #page8 .music-room {
+        padding: 22px 13px;
+    }
+
+    #page8 .music-wall {
+        grid-template-columns: 1fr;
+        gap: 25px;
+        padding: 15px;
+    }
+
+    #page8 .turntable {
+        width: min(75vw, 260px);
+    }
+
+    #page8 .music-console {
+        width: 95%;
+    }
+
+    #page8 .music-details {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        text-align: center;
+    }
+
+    #page8 .music-message {
+        border-left: none;
+        border-top: 1px solid #d7b8b5;
+        padding: 15px 5px 0;
+    }
+
+    #page8 .room-heading h1 {
+        font-size: 36px;
+    }
+}
+
+/* ========================================
+   18. MOBILE PHONE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .page {
+        padding: 22px 12px;
+    }
+
+    .paper-card {
+        padding: 38px 20px;
+    }
+
+    .key-img {
+        right: 12%;
+        top: 100px;
+        width: 55px;
+        height: 55px;
+    }
+
+    .gift-grid {
+        grid-template-columns: 1fr;
+        max-width: 260px;
+        margin: 25px auto;
+    }
+
+    .gift-item {
+        flex-direction: row;
+        text-align: left;
+        justify-content: flex-start;
+    }
+
+    .gift-item img {
+        width: 75px;
+        height: 75px;
+    }
+
+    .gift-item span,
+    .gift-item small {
+        display: block;
+    }
+
+    .polaroid-gallery {
+        gap: 20px;
+    }
+
+    .polaroid {
+        width: 135px;
+    }
+
+    .polaroid img {
+        height: 130px;
+    }
+
+    .letter-paper {
+        padding: 18px;
+        font-size: 15px;
+    }
+
+    .cake-img {
+        width: 180px;
+        height: 180px;
+    }
+
+    #page9 .final-credit {
+        gap: 12px;
+    }
+
+    #page9 .final-photo-frame {
+        width: 125px;
+        height: 94px;
+        flex: 0 0 125px;
+    }
+
+    #page9 .final-credit-text {
+        font-size: 9px;
+        letter-spacing: .5px;
+        white-space: normal;
+    }
+
+    #page8 .music-room {
+        padding: 22px 13px;
+    }
+
+    #page8 .music-wall {
+        padding: 12px;
+    }
+
+    #page8 .album-wall {
+        padding: 12px;
+    }
+
+    #page8 .album-grid {
+        gap: 7px;
+    }
+
+    #page8 .album-cover span {
+        font-size: 29px;
+    }
+
+    #page8 .album-cover small {
+        font-size: 7px;
+    }
+}
+
+/* ========================================
+   19. SMALL PHONE
+======================================== */
+
+@media (max-width: 360px) {
+
+    #page9 .final-credit {
+        gap: 8px;
+    }
+
+    #page9 .final-photo-frame {
+        width: 100px;
+        height: 75px;
+        flex: 0 0 100px;
+    }
+
+    #page9 .final-credit-text {
+        font-size: 8px;
+        letter-spacing: .2px;
+    }
+
+    .paper-card {
+        padding: 35px 15px;
+    }
+
+    h1 {
+        font-size: 32px;
+    }
+
+    #page8 .music-room {
+        padding: 18px 9px;
+    }
+
+    #page8 .music-wall {
+        padding: 9px;
+        border-width: 5px;
+    }
+
+    #page8 .album-grid {
+        gap: 5px;
+    }
+}
+
